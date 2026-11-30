@@ -1,0 +1,63 @@
+:root{--ink:#20242a;--muted:#5f6670;--line:#dde0e4;--page:#eceef1;--soft:#e8ebee;--red:#c8102e;--reddark:#8a0b1f;--redbg:#fff4f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI",Tahoma,Arial,sans-serif}
+
+/* Barra superior oscura con línea roja */
+.top{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:13px 28px;background:var(--ink);color:#fff;border-bottom:3px solid var(--red)}
+.top strong{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+.top strong::before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);margin-right:10px}
+.top nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.top a{color:#d6dae0;text-decoration:none;font-weight:600;padding:4px 10px;border-bottom:2px solid transparent}
+.top a:hover{color:#fff;border-bottom-color:var(--red)}
+.top .muted{color:#a5acb6;font-size:.85rem}
+
+/* Paneles blancos sobre fondo gris, con borde y sombra suave */
+main{max-width:1680px;margin:24px auto 60px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));grid-auto-flow:dense;gap:20px}
+/* Las tablas y los bloques únicos ocupan todo el ancho; el resto se acomoda en columnas y rellena los huecos */
+main>section:has(table),main>section:only-child,main>.msg,main>.grid2{grid-column:1/-1}
+section{background:#fff;border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px;padding:18px 22px 20px;box-shadow:0 1px 3px rgba(20,24,30,.08)}
+h1{margin:0 0 12px;font-size:1.4rem}
+h2{margin:0 0 14px;font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+section p{margin:0 0 10px}
+
+/* Tablas: la fila con stock bajo se marca con una barra roja y el número en rojo, no toda la fila */
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:9px 12px;background:var(--soft);border-bottom:2px solid var(--ink);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase}
+td{padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:#f6f7f9}
+tr.low td{background:var(--redbg)}
+tr.low td:first-child{border-left:4px solid var(--red);font-weight:600}
+tr.low td:nth-child(3){color:var(--red);font-weight:700}
+.muted{color:var(--muted)}.pad{padding:28px}
+
+/* Lista de alertas ordenada */
+section ul{list-style:none;margin:14px 0 0;padding:0}
+section li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+section li:last-child{border-bottom:0}
+
+/* Formularios */
+form{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:4px;font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+input,select{min-width:140px;padding:8px 10px;border:1px solid #9aa1a9;border-radius:2px;background:#fff;font:inherit;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:400}
+button{padding:9px 18px;border:0;border-radius:2px;background:var(--red);color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:inset 0 -2px 0 rgba(0,0,0,.22)}
+button:hover{background:var(--reddark)}
+button.ghost{background:transparent;box-shadow:none;border:1px solid #6b727c;color:var(--ink)}
+main button.ghost{color:var(--red)!important;border-color:var(--red)!important;padding:5px 12px;font-size:.85rem;background:#fff}
+main button.ghost:hover{background:var(--redbg)}
+.top button.ghost{padding:6px 12px;font-size:.85rem;color:#fff;border-color:#7a828d}
+.top button.ghost:hover{background:#2c3138}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+
+/* Mensajes */
+.msg{margin:0;padding:11px 16px;border-left:4px solid var(--ink);background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(20,24,30,.08)}
+.msg.err{border-left-color:var(--red);background:var(--redbg);color:var(--reddark)}
+
+/* Login */
+.login{max-width:380px;margin:10vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:2px;box-shadow:0 2px 6px rgba(20,24,30,.1);display:grid;gap:14px}
+.login h1{font-size:1.2rem}
+.login form{display:grid}
+.login button.ghost{color:var(--ink)!important;border-color:#6b727c!important;background:#fff!important}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+@media (max-width:640px){.top{padding:10px 14px;gap:12px}main{padding:0 12px}}
